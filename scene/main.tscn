@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://c7tpjvenk03pj"]
+
+[ext_resource type="PackedScene" uid="uid://dsodhmfltimn1" path="res://scene/player.tscn" id="1_itxqv"]
+[ext_resource type="Script" uid="uid://ck7kxkweutshg" path="res://script/main.gd" id="1_v0l8b"]
+[ext_resource type="PackedScene" uid="uid://dl1dwlyshcoer" path="res://scene/hud.tscn" id="3_wp4xf"]
+[ext_resource type="AudioStream" uid="uid://di2pjrl3mexn8" path="res://art/House In a Forest Loop.ogg" id="4_0ha60"]
+[ext_resource type="AudioStream" uid="uid://cv2jwhbdl0ybf" path="res://art/gameover.wav" id="5_4j5ol"]
+
+[sub_resource type="Curve2D" id="Curve2D_itxqv"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 1, -3, 0, 0, 0, 0, 477, -1, 0, 0, 0, 0, 481, 718, 0, 0, 0, 0, 5, 715, 0, 0, 0, 0, 1, -3)
+}
+point_count = 5
+
+[node name="main" type="Node" unique_id=1437067175]
+script = ExtResource("1_v0l8b")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1071201925]
+offset_right = 486.0
+offset_bottom = 722.0
+color = Color(0.06452907, 0.23600581, 0.28553963, 1)
+
+[node name="player" parent="." unique_id=823616242 instance=ExtResource("1_itxqv")]
+position = Vector2(223, 316)
+
+[node name="MobTimer" type="Timer" parent="." unique_id=936916295]
+wait_time = 0.5
+
+[node name="ScoreTimer" type="Timer" parent="." unique_id=1255840032]
+
+[node name="StartTimer" type="Timer" parent="." unique_id=1494915228]
+wait_time = 3.0
+one_shot = true
+
+[node name="OverTimer" type="Timer" parent="." unique_id=2137340708]
+wait_time = 2.0
+one_shot = true
+
+[node name="StartPosition" type="Marker2D" parent="." unique_id=1668145084]
+position = Vector2(240, 450)
+
+[node name="MobPath" type="Path2D" parent="." unique_id=481165300]
+curve = SubResource("Curve2D_itxqv")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="MobPath" unique_id=967544357]
+position = Vector2(1, -3)
+rotation = 0.0042016557
+
+[node name="HUD" parent="." unique_id=1444630359 instance=ExtResource("3_wp4xf")]
+
+[node name="GameAudio" type="AudioStreamPlayer" parent="." unique_id=1043003420]
+stream = ExtResource("4_0ha60")
+parameters/looping = true
+
+[node name="DeftatAudio" type="AudioStreamPlayer" parent="." unique_id=977429478]
+stream = ExtResource("5_4j5ol")
+
+[connection signal="hit" from="player" to="." method="game_over"]
+[connection signal="timeout" from="MobTimer" to="." method="_on_mob_timer_timeout"]
+[connection signal="timeout" from="ScoreTimer" to="." method="_on_score_timer_timeout"]
+[connection signal="timeout" from="StartTimer" to="." method="_on_start_timer_timeout"]
+[connection signal="timeout" from="OverTimer" to="." method="_on_over_timer_timeout"]
+[connection signal="start_game" from="HUD" to="." method="_on_hud_start_game"]

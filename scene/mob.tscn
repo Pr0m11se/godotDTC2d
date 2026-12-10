@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://cy147kqo1qmp3"]
+
+[ext_resource type="Texture2D" uid="uid://d4bat1w8nft4a" path="res://art/enemyFlyingAlt_1.png" id="1_bt0d5"]
+[ext_resource type="Script" uid="uid://npfacq8vb548" path="res://script/mob.gd" id="1_iycmn"]
+[ext_resource type="Texture2D" uid="uid://21dcufig0kq" path="res://art/enemyFlyingAlt_2.png" id="2_iycmn"]
+[ext_resource type="Texture2D" uid="uid://rrdytp3kjnhc" path="res://art/enemySwimming_1.png" id="3_fmerv"]
+[ext_resource type="Texture2D" uid="uid://n60rs1v7j45x" path="res://art/enemySwimming_2.png" id="4_e612c"]
+[ext_resource type="Texture2D" uid="uid://taik80oo02kk" path="res://art/enemyWalking_1.png" id="5_emakc"]
+[ext_resource type="Texture2D" uid="uid://b7os1bv1bi2cc" path="res://art/enemyWalking_2.png" id="6_g37mm"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_sjgob"]
+radius = 39.0
+height = 112.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8egqt"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_bt0d5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_iycmn")
+}],
+"loop": 1,
+"name": &"fly",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_fmerv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_e612c")
+}],
+"loop": 1,
+"name": &"swim",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_emakc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_g37mm")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 3.0
+}]
+
+[node name="mob" type="RigidBody2D" unique_id=806440464 groups=["mobs"]]
+collision_mask = 0
+gravity_scale = 0.0
+script = ExtResource("1_iycmn")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=756211529]
+shape = SubResource("CapsuleShape2D_sjgob")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=669653600]
+scale = Vector2(0.75, 0.75)
+sprite_frames = SubResource("SpriteFrames_8egqt")
+animation = &"fly"
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=155670690 groups=["mobs"]]
+
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]
